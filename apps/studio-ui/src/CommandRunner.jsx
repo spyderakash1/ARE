@@ -61,13 +61,7 @@ function CommandRunner() {
       .then((payload) => {
         setSelectedCommand(payload);
         setArgumentValues({});
-        setOptionValues(
-          Object.fromEntries(
-            payload.options
-              .filter((option) => option.default !== "")
-              .map((option) => [optionKey(option), option.default]),
-          ),
-        );
+        setOptionValues({});
       })
       .catch((error) => setHelpError(error.message));
   }, [selectedCommandName]);
@@ -346,7 +340,9 @@ function OptionControl({ option, value, onChange, onBrowse }) {
           <small>{option.description}</small>
         </span>
         <select value={value ?? ""} onChange={(event) => onChange(event.target.value)}>
-          <option value="">Not set</option>
+          <option value="">
+            {option.default === "" ? "Not set" : `Default: ${option.default}`}
+          </option>
           {option.choices.map((choice) => (
             <option key={choice} value={choice}>{choice}</option>
           ))}
@@ -380,6 +376,9 @@ function OptionControl({ option, value, onChange, onBrowse }) {
           type={option.type === "number" ? "number" : "text"}
           value={value ?? ""}
           onChange={(event) => onChange(event.target.value)}
+          placeholder={
+            option.default === "" ? undefined : `Default: ${option.default}`
+          }
         />
         {(option.flag.includes("path") ||
           option.flag.includes("output") ||
