@@ -1,0 +1,10 @@
+{
+  "name": "@are-studio/engine-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/adapter.mjs",
+  "scripts": {
+    "check": "node --check src/adapter.mjs && node --check src/cli.mjs"
+  }
+}

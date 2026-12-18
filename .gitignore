@@ -1,0 +1,9 @@
+node_modules/
+vendor/rea/node_modules/
+vendor/rea/.cache/
+vendor/rea/dist/
+vendor/rea/.tools/
+.tools/
+dist/
+case-bundles/
+*.log

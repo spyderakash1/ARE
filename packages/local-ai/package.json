@@ -1,0 +1,10 @@
+{
+  "name": "@are-studio/local-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/provider.mjs",
+  "scripts": {
+    "check": "node --check src/provider.mjs"
+  }
+}

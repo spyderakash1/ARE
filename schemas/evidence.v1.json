@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://are-studio.local/schemas/evidence.v1.json",
+  "title": "ARE Evidence Node",
+  "type": "object",
+  "required": ["id", "kind", "label", "summary"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ev_[a-f0-9]{24,}$" },
+    "kind": { "type": "string" },
+    "label": { "type": "string" },
+    "summary": { "type": "string" },
+    "content": { "type": "string" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "offset": { "type": ["integer", "string"] },
+    "references": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,4 @@
+[submodule "vendor/rea"]
+	path = vendor/rea
+	url = https://github.com/morluto/rea.git
+	ignore = all

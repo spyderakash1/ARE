@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://are-studio.local/schemas/bundle.v1.json",
+  "title": "ARE Case Bundle",
+  "type": "object",
+  "required": ["schema", "generated_at", "target", "engine", "evidence_count", "finding_count"],
+  "properties": {
+    "schema": { "const": "are-bundle-v1" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "target": {
+      "type": "object",
+      "required": ["name", "path", "sha256"],
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "required": ["root", "command"],
+      "properties": {
+        "root": { "type": "string" },
+        "command": { "type": "string" }
+      }
+    },
+    "evidence_count": { "type": "integer", "minimum": 0 },
+    "finding_count": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@are-studio/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "main.cjs",
+  "scripts": {
+    "dev:renderer": "vite --host 127.0.0.1 --port 5173",
+    "dev:electron": "electron .",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node --check main.cjs && node --check preload.cjs"
+  },
+  "dependencies": {
+    "electron": "45.8.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.1.1",
+    "vite": "7.3.8"
+  }
+}

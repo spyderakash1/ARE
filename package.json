@@ -1,0 +1,29 @@
+{
+  "name": "are-studio",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n renderer,electron -c cyan,magenta \"npm run dev:renderer -w apps/studio-ui\" \"wait-on http://127.0.0.1:5173 && npm run dev:electron -w apps/studio-ui\"",
+    "build": "npm run build -w apps/studio-ui",
+    "check": "npm run check -w apps/studio-ui && npm run check -w packages/daemon && npm run check -w packages/verifier && npm run check -w packages/engine-adapter && npm run check -w packages/local-ai"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5",
+    "wait-on": "8.0.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "allowScripts": {
+    "electron@45.8.2": true,
+    "esbuild@0.28.2": true
+  }
+}

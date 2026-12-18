@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://are-studio.local/schemas/finding.v1.json",
+  "title": "ARE Finding",
+  "type": "object",
+  "required": ["id", "title", "summary", "evidence_ids", "status"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "evidence_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^ev_" }
+    },
+    "status": { "enum": ["verified", "quarantined"] },
+    "missing_evidence_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

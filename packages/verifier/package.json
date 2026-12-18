@@ -1,0 +1,10 @@
+{
+  "name": "@are-studio/verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/verifier.mjs",
+  "scripts": {
+    "check": "node --check src/verifier.mjs"
+  }
+}
