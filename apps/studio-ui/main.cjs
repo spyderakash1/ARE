@@ -11,7 +11,16 @@ const daemonPort = process.env.ARE_DAEMON_PORT ?? "43119";
 let daemon;
 let window;
 
-function startDaemon() {
+async function daemonIsHealthy() {
+  try {
+    const response = await fetch(`http://127.0.0.1:${daemonPort}/health`);
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+function spawnDaemon() {
   daemon = spawn(process.execPath, [daemonPath], {
     cwd: projectRoot,
     env: {
@@ -29,6 +38,16 @@ function startDaemon() {
       console.error(`ARE daemon exited with code ${code}`);
     }
   });
+}
+
+async function ensureDaemon() {
+  if (await daemonIsHealthy()) return;
+  spawnDaemon();
+  for (let attempt = 0; attempt < 120; attempt += 1) {
+    if (await daemonIsHealthy()) return;
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 250));
+  }
+  throw new Error("ARE daemon did not become healthy");
 }
 
 function createWindow() {
@@ -75,8 +94,8 @@ ipcMain.handle("studio:select-directory", async () => {
   return result.canceled ? undefined : result.filePaths[0];
 });
 
-app.whenReady().then(() => {
-  startDaemon();
+app.whenReady().then(async () => {
+  await ensureDaemon();
   createWindow();
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
