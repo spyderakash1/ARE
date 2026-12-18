@@ -86,8 +86,20 @@ function ensureReaNativeArtifact(environment) {
   if (hash !== REA_NATIVE_SHA256)
     throw new Error(`REA Windows native artifact SHA-256 mismatch: ${source}`);
   mkdirSync(destinationRoot, { recursive: true });
-  copyFileSync(source, join(destinationRoot, "rea-windows-x64.node"));
-  copyFileSync(manifest, join(destinationRoot, "manifest.json"));
+  const destinationAddon = join(destinationRoot, "rea-windows-x64.node");
+  const destinationManifest = join(destinationRoot, "manifest.json");
+  const addonMatches =
+    existsSync(destinationAddon) &&
+    createHash("sha256")
+      .update(readFileSync(destinationAddon))
+      .digest("hex") === hash;
+  const manifestMatches =
+    existsSync(destinationManifest) &&
+    readFileSync(destinationManifest).equals(readFileSync(manifest));
+  if (!addonMatches)
+    copyFileSync(source, destinationAddon);
+  if (!manifestMatches)
+    copyFileSync(manifest, destinationManifest);
 }
 
 function startReaMcpServer(environment) {
@@ -99,7 +111,7 @@ function startReaMcpServer(environment) {
   const cli = join(root, "scripts", "rea.mjs");
   reaServerStderr = "";
   reaServerProcess = spawn(
-    process.execPath,
+    environment.ARE_NODE_EXECUTABLE ?? process.execPath,
     [cli, "mcp", "--http", "--port", String(port)],
     {
       cwd: root,

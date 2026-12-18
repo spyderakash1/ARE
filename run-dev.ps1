@@ -18,6 +18,20 @@ if (-not (Test-Path -LiteralPath $nodeExecutable)) {
 }
 
 $env:PATH = "$nodeDirectory;$env:PATH"
+$env:ARE_NODE_EXECUTABLE = $nodeExecutable
+$forUserEnvironment = @(
+    "JAVA_HOME",
+    "GHIDRA_INSTALL_DIR",
+    "REA_APKTOOL_COMMAND",
+    "REA_JADX_MCP_JAR"
+)
+foreach ($variable in $forUserEnvironment) {
+    $userValue = [Environment]::GetEnvironmentVariable($variable, "User")
+    if ($userValue) {
+        Set-Item -Path "Env:$variable" -Value $userValue
+    }
+}
+$env:ARE_TOOLS_ROOT = Join-Path $projectRoot "tools"
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
 $pathEntries = @($userPath -split ";" | Where-Object { $_ })
 if ($pathEntries -notcontains $nodeDirectory) {

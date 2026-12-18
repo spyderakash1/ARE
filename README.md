@@ -1,6 +1,9 @@
 # ARE - Advanced Reverse Engineering
 
-ARE is a desktop-first, evidence-locked reverse-engineering workbench. It keeps the product UI, schemas, verifier, local model connection, and case-bundle contract independent from any third-party engine.
+ARE is a desktop-first, evidence-locked reverse-engineering workbench. It uses
+the [REA repository](https://github.com/morluto/rea) as its vendored
+reverse-engineering engine while keeping the product UI, schemas, verifier,
+local model connection, and case-bundle contract independent.
 
 ## What it adds
 
@@ -13,6 +16,8 @@ ARE is a desktop-first, evidence-locked reverse-engineering workbench. It keeps 
 - Optional local Ollama critic for unsupported claim challenges
 - Configurable OpenAI-compatible local-model endpoint
 - Verifiable case-bundle export with SHA-256 manifest
+- Ghidra 12.2 native-binary provider
+- Apktool 3.0.3 Android resource provider
 
 ## Run
 
@@ -63,6 +68,18 @@ Android APK analysis requires Java 21 and the pinned
 `jadx-headless-mcp-0.8.0-all.jar`. ARE verifies the JAR SHA-256 before starting
 REA's MCP server. The JAR and matching Windows native artifact are bundled in
 `tools\`.
+
+Native binary analysis uses Ghidra 12.2 with JDK 25. Set
+`GHIDRA_INSTALL_DIR` and `JAVA_HOME` to the extracted Ghidra and JDK 25
+directories, or configure them through the ARE provider settings. ARE accepts
+Ghidra 12.x at version 12.2 or newer.
+
+Android resource decoding uses the bundled Apktool 3.0.3 launcher. The launcher
+uses `JAVA_HOME`, and the bundled JAR is verified by SHA-256.
+
+IDA is supported by REA when `REA_IDA_MCP_CONFIG` points to a valid upstream
+IDA MCP registration. Hopper requires a supported host; Windows uses Ghidra
+instead. Kuna requires Linux or macOS.
 
 ## Local AI
 

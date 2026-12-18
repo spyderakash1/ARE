@@ -7,6 +7,8 @@ let catalogPromise;
 function javaHome(environment) {
   if (environment.ARE_JAVA_HOME)
     return resolve(environment.ARE_JAVA_HOME);
+  if (environment.JAVA_HOME)
+    return resolve(environment.JAVA_HOME);
   const programFiles = environment.ProgramFiles ?? "C:\\Program Files";
   const java21 = join(programFiles, "Java", "jdk-21");
   if (process.platform === "win32" && existsSync(java21))
@@ -15,14 +17,26 @@ function javaHome(environment) {
 }
 
 function reaEnvironment(environment, root) {
+  const toolsRoot = resolve(
+    environment.ARE_TOOLS_ROOT ?? join(process.cwd(), "tools"),
+  );
+  const bundledJadxJar = join(
+    toolsRoot,
+    "jadx-headless-mcp-0.8.0-all.jar",
+  );
   const jarPath = resolve(
     environment.ARE_JADX_JAR ??
-      join(root, ".tools", "jadx-headless-mcp-0.8.0-all.jar"),
+      (existsSync(bundledJadxJar)
+        ? bundledJadxJar
+        : join(root, ".tools", "jadx-headless-mcp-0.8.0-all.jar")),
   );
   return {
     ...environment,
     ELECTRON_RUN_AS_NODE: "1",
     JAVA_HOME: javaHome(environment),
+    GHIDRA_INSTALL_DIR:
+      environment.ARE_GHIDRA_INSTALL_DIR ??
+      environment.GHIDRA_INSTALL_DIR,
     JAVA_TOOL_OPTIONS:
       environment.ARE_JAVA_TOOL_OPTIONS ??
       "-Xms128m -XX:+UseSerialGC",
@@ -30,6 +44,10 @@ function reaEnvironment(environment, root) {
     REA_JADX_HEAP_MIB: environment.ARE_JADX_HEAP_MIB ?? "2048",
     REA_JADX_OPERATION_TIMEOUT_MS:
       environment.ARE_JADX_OPERATION_TIMEOUT_MS ?? "600000",
+    REA_APKTOOL_COMMAND:
+      environment.ARE_APKTOOL_COMMAND ??
+      environment.REA_APKTOOL_COMMAND ??
+      join(toolsRoot, "apktool.cmd"),
     REA_LOG_LEVEL: "silent",
   };
 }
@@ -37,7 +55,7 @@ function reaEnvironment(environment, root) {
 function runReaCliOutput(root, arguments_, environment) {
   return new Promise((resolveRun, reject) => {
     const child = spawn(
-      process.execPath,
+      environment.ARE_NODE_EXECUTABLE ?? process.execPath,
       [join(root, "scripts", "rea.mjs"), ...arguments_],
       {
         cwd: root,
@@ -361,7 +379,7 @@ export function runReaCliCommand(
     }
   }
   const child = spawn(
-    process.execPath,
+    environment.ARE_NODE_EXECUTABLE ?? process.execPath,
     [join(engineRoot, "scripts", "rea.mjs"), ...cliArguments],
     {
       cwd: engineRoot,

@@ -2,6 +2,7 @@
   "name": "are-studio",
   "version": "0.1.0",
   "private": true,
+  "description": "ARE - Advanced Reverse Engineering desktop workbench for the REA ecosystem",
   "packageManager": "npm@11.21.3",
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
